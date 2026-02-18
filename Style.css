@@ -1,0 +1,33 @@
+/* 1. Reseteo básico y modo oscuro para toda la página */
+body {
+    background-color: #1e1e2e; /* Un color oscuro elegante */
+    color: #ffffff; /* Letras blancas */
+    font-family: Arial, sans-serif; /* Un tipo de letra más moderno */
+    margin: 0;
+    padding: 20px;
+}
+
+/* 2. Centrar y dar estilo al encabezado */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #00ff88; /* Un verde neón para el título */
+}
+
+/* 3. La magia para poner el video y el chat uno al lado del otro */
+main {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espacio entre el video y el chat */
+}
+
+/* 4. Estilo para la caja del chat */
+aside {
+    background-color: #2a2a3c; /* Un fondo un poco más claro para resaltarlo */
+    padding: 20px;
+    border-radius: 10px; /* Bordes redondeados */
+    width: 300px; /* Ancho fijo para el chat */
+}
