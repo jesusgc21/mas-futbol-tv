@@ -1,33 +1,127 @@
-/* 1. Reseteo básico y modo oscuro para toda la página */
-body {
-    background-color: #1e1e2e; /* Un color oscuro elegante */
-    color: #ffffff; /* Letras blancas */
-    font-family: Arial, sans-serif; /* Un tipo de letra más moderno */
-    margin: 0;
-    padding: 20px;
+/* =========================================
+   1. CONFIGURACIÓN GENERAL (Reset)
+   ========================================= */
+* {
+    box-sizing: border-box; /* Para que el padding no deforme las cajas */
 }
 
-/* 2. Centrar y dar estilo al encabezado */
+body {
+    background-color: #0d1117; /* Fondo muy oscuro (casi negro) */
+    color: #e6edf3; /* Texto blanco suave */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. ENCABEZADO (Header)
+   ========================================= */
 header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #30363d; /* Línea sutil separadora */
 }
 
 header h1 {
-    color: #00ff88; /* Un verde neón para el título */
+    color: #58a6ff; /* Azul brillante estilo GitHub/VS Code */
+    margin: 0;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px rgba(88, 166, 255, 0.3); /* Resplandor neón suave */
 }
 
-/* 3. La magia para poner el video y el chat uno al lado del otro */
+header p {
+    color: #8b949e; /* Gris para subtítulos */
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   3. ESTRUCTURA PRINCIPAL (Flexbox)
+   ========================================= */
 main {
     display: flex;
     justify-content: center;
-    gap: 20px; /* Espacio entre el video y el chat */
+    gap: 20px;
+    flex-wrap: wrap; /* CRUCIAL: Si no cabe, baja el chat (Responsive) */
+    max-width: 1400px; /* Ancho máximo para pantallas gigantes */
+    margin: 0 auto;
 }
 
-/* 4. Estilo para la caja del chat */
+/* =========================================
+   4. ZONA DEL VIDEO
+   ========================================= */
+section {
+    flex: 3; /* El video intenta ser 3 veces más grande que el chat */
+    min-width: 300px; /* Tamaño mínimo antes de romperse */
+}
+
+h2 {
+    color: #ff7b72; /* Rojo suave para títulos de sección */
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Contenedor Mágico para Video (16:9) */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Esto fuerza la proporción 16:9 (HD) */
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra 3D */
+    border: 1px solid #30363d;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* =========================================
+   5. ZONA DEL CHAT (Aside)
+   ========================================= */
 aside {
-    background-color: #2a2a3c; /* Un fondo un poco más claro para resaltarlo */
+    flex: 1; /* El chat ocupa 1 parte */
+    background-color: #161b22; /* Fondo tarjeta oscura */
+    border: 1px solid #30363d;
+    border-radius: 12px;
     padding: 20px;
-    border-radius: 10px; /* Bordes redondeados */
-    width: 300px; /* Ancho fijo para el chat */
+    
+    /* Dimensiones controladas */
+    min-width: 300px;
+    height: fit-content; /* Se ajusta a lo que tenga dentro */
+    max-height: 600px; /* Si es muy largo, permite scroll */
+    overflow-y: auto; /* Scroll vertical si es necesario */
+}
+
+aside h3 {
+    color: #7ee787; /* Verde estilo éxito */
+    margin-top: 0;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 10px;
+}
+
+/* =========================================
+   6. RESPONSIVE (Celulares)
+   ========================================= */
+@media (max-width: 900px) {
+    main {
+        flex-direction: column; /* Pone uno debajo del otro obligatoriamente */
+    }
+
+    aside {
+        width: 100%; /* El chat ocupa todo el ancho en celular */
+        min-width: auto;
+    }
+
+    header h1 {
+        font-size: 1.8rem; /* Título más pequeño */
+    }
 }

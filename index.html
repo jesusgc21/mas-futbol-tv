@@ -2,8 +2,10 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Más Fútbol TV - Transmisiones en Vivo</title>
-    <link rel="stylesheet" href="Style.css">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -16,21 +18,23 @@
         
         <section>
             <h2>Transmisión Actual</h2>
-            <video id="videoplayer" width="800" controls>
-        
-            </video>
+            
+            <div class="video-container">
+                <iframe
+                    src="https://player.twitch.tv/?channel=gomejd18&parent=jesusgc21.github.io&parent=127.0.0.1&muted=false"
+                    height="100%"
+                    width="100%"
+                    allowfullscreen>
+                </iframe>
+            </div>
         </section>
 
         <aside>
             <h3>💬 Chat de la hinchada</h3>
-            <p>(El chat estará disponible muy pronto...)</p>
-        </aside>
+            <p>Conéctate al stream para chatear en vivo.</p>
+            </aside>
 
     </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
-    <script src="script.js"></script>
 
 </body>
 </html>
